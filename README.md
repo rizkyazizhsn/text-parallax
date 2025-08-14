@@ -1,23 +1,25 @@
 # Text Parallax Animation
 
-A beautiful text parallax animation built with React, Framer Motion, and Lenis for smooth scrolling effects. This project demonstrates how to create engaging horizontal text animations that respond to scroll progress.
+A beautiful text parallax animation built with React, Framer Motion, and Lenis for smooth scrolling effects. This project demonstrates two different approaches to creating engaging horizontal text animations: scroll-based parallax and velocity-based animations.
 
 [![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
 
 ## Features
 
-- 🎨 Smooth text parallax animations
+- 🎨 Smooth text parallax animations with scroll progress
+- ⚡️ Velocity-based text animations that respond to scroll speed
 - 📱 Responsive design with TailwindCSS
-- ⚡️ Optimized performance with Lenis smooth scrolling
+- 🚀 Optimized performance with Lenis smooth scrolling
 - 🎭 Framer Motion for fluid animations
 - 🔄 Scroll-triggered animations
 - 🖼️ Image integration with text elements
+- 🎯 Two distinct animation techniques in one project
 
 ## Components
 
-### Slide Component
+### ParallaxText Component
 
-The `Slide` component is the main animation component that creates horizontal scrolling text effects.
+The `ParallaxText` component creates horizontal scrolling text effects based on scroll progress.
 
 **Props:**
 - `text` (string): The text to display
@@ -31,10 +33,27 @@ The `Slide` component is the main animation component that creates horizontal sc
 - Configurable animation direction
 - Repeats text content for seamless looping effect
 - Integrates with Phrase component for text and image display
+- Uses `useTransform` for smooth scroll-based animations
+
+### VelocityText Component
+
+The `VelocityText` component creates dynamic text animations that respond to scroll velocity.
+
+**Props:**
+- `children` (string): The text to display
+- `baseVelocity` (number): Base animation speed (can be positive or negative)
+
+**Features:**
+- Velocity-based animation using `useVelocity` and `useSpring`
+- Automatic direction changes based on scroll velocity
+- Continuous animation using `useAnimationFrame`
+- Smooth velocity smoothing with spring physics
+- Repeats text content for infinite scrolling effect
+- Responsive to scroll speed changes
 
 ### Phrase Component
 
-The `Phrase` component renders individual text and image pairs within the slide.
+The `Phrase` component renders individual text and image pairs within the parallax slides.
 
 **Props:**
 - `text` (string): The text to display
@@ -48,11 +67,32 @@ The `Phrase` component renders individual text and image pairs within the slide.
 
 ## How It Works
 
+### 1. Scroll Parallax Animation
+
+**How it works:**
 1. **Scroll Detection**: Uses Framer Motion's `useScroll` hook to track scroll progress
 2. **Smooth Scrolling**: Lenis provides buttery smooth scrolling performance
 3. **Animation Calculation**: Each slide calculates its translation based on scroll progress and direction
 4. **Content Repetition**: Text and images are repeated to create seamless infinite scrolling effect
 5. **Responsive Positioning**: Each slide can be positioned independently using CSS left values
+
+### 2. Velocity-Based Animation
+
+**How it works:**
+1. **Velocity Tracking**: Uses `useVelocity` to track scroll speed
+2. **Smooth Velocity**: Applies spring physics with `useSpring` for smooth velocity changes
+3. **Direction Logic**: Automatically changes animation direction based on scroll velocity
+4. **Frame Updates**: Uses `useAnimationFrame` for continuous animation updates
+5. **Dynamic Speed**: Animation speed responds to scroll velocity changes
+
+## Project Structure
+
+The app demonstrates both animation techniques:
+
+- **Scroll Parallax Section**: Three `ParallaxText` components with different positions and directions
+- **Velocity Animation Section**: Two `VelocityText` components with different base velocities
+- **Smooth Scrolling**: Lenis integration for optimal performance
+- **Responsive Layout**: Clean sections with proper spacing and typography
 
 ## Getting Started
 
@@ -125,11 +165,12 @@ This project uses [Tailwind CSS](https://tailwindcss.com/) for styling with a fo
 - Responsive image containers
 - Smooth animations and transitions
 - Modern layout techniques
+- Proper spacing and visual hierarchy
 
 ## Technologies Used
 
 - **React**: UI framework
-- **Framer Motion**: Animation library
+- **Framer Motion**: Animation library with advanced hooks
 - **Lenis**: Smooth scrolling
 - **TailwindCSS**: Styling framework
 - **TypeScript**: Type safety

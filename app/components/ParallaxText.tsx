@@ -1,7 +1,7 @@
 import { MotionValue, useTransform, motion } from "motion/react";
 import { Phrase } from "./Phrase";
 
-type SlideProps = {
+type ParallaxTextProps = {
   text: string;
   left: string;
   src: string;
@@ -9,13 +9,13 @@ type SlideProps = {
   progress: MotionValue;
 }
 
-export const Slide = ({
+export const ParallaxText = ({
   text,
   left,
   src,
   direction = "left",
   progress,
-}: SlideProps) => {
+}: ParallaxTextProps) => {
   const directionStyle = direction == "left" ? -1 : 1;
   const translateX = useTransform(progress, [0, 1], [150 * directionStyle, -150 * directionStyle]);
 
